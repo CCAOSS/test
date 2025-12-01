@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feuerwehr Schrietz – Adventskalender</title>
+	<script src="analytics-loader.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+        .advent-bg {
+            background-color: #18181b;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('img/background_christmas.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background-color: #111;
+        }
+
+        .nav-link:hover {
+            color: #ef4444;
+        }
+
+        .day {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            min-height: 90px;
+            border: 1px solid #333;
+            transition: 0.15s;
+        }
+
+        .day:hover {
+            background: #ef4444;
+        }
+
+        .num {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #222;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .modal-body img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Geschenkbox */
+        .gift-box {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            animation: popBox 0.6s ease-out forwards;
+        }
+
+        .box {
+            width: 500px;
+            height: 350px;
+            background: #c62828;
+            border-radius: 8px;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .lid {
+            width: 550px;
+            height: 100px;
+            background: #b71c1c;
+            border-radius: 5px;
+            position: absolute;
+            top: -10px;
+            left: -5px;
+            transform-origin: bottom center;
+            animation: openLid 0.6s ease-out 0.3s forwards;
+        }
+
+        /* Sterne */
+        .sparkle {
+            position: absolute;
+            width: 54px;
+            height: 64px;
+            background: gold;
+            opacity: 0;
+            clip-path: polygon(50% 0%, 63% 35%, 100% 35%, 72% 57%, 82% 100%, 50% 75%, 18% 100%, 28% 57%, 0% 35%, 37% 35%);
+            animation: sparkle 0.8s ease-out forwards;
+        }
+
+        .sparkle1 {
+            left: -20px;
+            top: 10px;
+            animation-delay: 0.4s;
+        }
+
+        .sparkle2 {
+            right: -20px;
+            top: 25px;
+            animation-delay: 0.45s;
+        }
+
+        .sparkle3 {
+            left: 45px;
+            top: -30px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes popBox {
+            0% {
+                transform: scale(0);
+            }
+
+            70% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes openLid {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(-70deg) translateY(-20px);
+            }
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.3) translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen advent-bg">
+
+    <div id="giftAnimation" class="fixed inset-0 z-40 flex items-center justify-center pointer-events-none"
+        style="display:none;">
+        <div class="gift-box scale-0">
+            <div class="lid"></div>
+            <div class="box"></div>
+            <div class="sparkle sparkle1"></div>
+            <div class="sparkle sparkle2"></div>
+            <div class="sparkle sparkle3"></div>
+        </div>
+    </div>
+
+
+    <nav class="bg-black/90 backdrop-blur-sm fixed w-full z-50 border-b border-red-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="index" class="flex items-center">
+                    <img src="Schrietz.png" alt="FW SCHRIETZ Logo" class="h-8 w-8 mr-2">
+                    <span class="font-bold text-xl tracking-wider">FW SCHRIETZ</span>
+				</a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index" class="px-3 py-2 nav-link">Startseite</a>
+                        <a href="news" class="px-3 py-2 nav-link">Aktuelles</a>
+                        <a href="links" class="px-3 py-2 nav-link">Links</a>
+                        <a href="faq" class="px-3 py-2 hover:text-red-400 transition">FAQ</a>
+                        <a href="advent" class="px-3 py-2 text-green-500 font-bold">Advents Kalender</a>
+                        <a href="credits" class="px-3 py-2 nav-link">Credits</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 px-4 max-w-5xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-black mb-6">Adventskalender</h1>
+        <p class="text-gray-300 mb-8">Klicke auf die heutige Zahl, um ein Sneak-Peak zu sehen.</p>
+
+        <div id="calendar" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4"></div>
+    </main>
+
+    <div id="overlay" class="overlay">
+        <div class="modal p-4">
+            <button id="closeBtn" class="text-white text-right w-full text-xl">✕</button>
+            <div class="modal-body p-4">
+                <img id="modalImg" src="" alt="Advent Bild" />
+            </div>
+        </div>
+    </div>
+    <script>
+        const DAYS = 24;
+        const imageMap = [
+            'f8a9c2b1d4e7.png', // Tag 1
+            'k3l2m4n8p0q1.png', // Tag 2
+            'x7y6z5a9b2c3.png', // Tag 3
+            'q1w2e3r4t5y6.png', // Tag 4
+            'z9x8c7v6b5n4.png', // Tag 5
+            'm1n2b3v4c5x6.png', // Tag 6
+            'p9o8i7u6y5t4.png', // Tag 7
+            'l0k9j8h7g6f5.png', // Tag 8
+            'r3e4t5y6u7i8.png', // Tag 9
+            'a1s2d3f4g5h6.png', // Tag 10
+            'q9w8e7r6t5y4.png', // Tag 11 
+            'z1x2c3v4b5n6.png', // Tag 12 ----->
+            'm7n8b9v0c1x2.png', // Tag 13
+            'k3j4h5g6f7d8.png', // Tag 14
+            'p0o9i8u7y6t5.png', // Tag 15
+            'a3s4d5f6g7h8.png', // Tag 16
+            'q2w3e4r5t6y7.png', // Tag 17
+            'z0x1c2v3b4n5.png', // Tag 18
+            'm9n8b7v6c5x4.png', // Tag 19
+            'k1j2h3g4f5d6.png', // Tag 20
+            'p8o7i6u5y4t3.png', // Tag 21
+            'a9s8d7f6g5h4.png', // Tag 22
+            'q0w1e2r3t4y5.png', // Tag 23
+            'z6x7c8v9b0n1.png'  // Tag 24
+        ];
+
+
+
+        function getImageForDay(day) {
+            return `images_advent/${imageMap[day - 1]}`;
+        }
+
+        const calendar = document.getElementById('calendar');
+        const overlay = document.getElementById('overlay');
+        const modalImg = document.getElementById('modalImg');
+        const closeBtn = document.getElementById('closeBtn');
+
+        function createCalendarButtons(currentDay, currentMonth) {
+            for (let i = 1; i <= DAYS; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'day';
+                btn.innerHTML = `<span class='num'>${i}</span>`;
+
+                // Nur freigeben wenn Dezember und Tag <= aktueller Tag
+                if (currentMonth === 11 && i <= currentDay) {
+                    btn.onclick = () => openDay(i - 1);
+                } else {
+                    btn.style.opacity = '0.4';
+                    btn.style.cursor = 'not-allowed';
+                }
+
+                calendar.appendChild(btn);
+            }
+        }
+
+        function openDay(index) {
+            playGiftAnimation();
+            setTimeout(() => {
+                modalImg.src = getImageForDay(index + 1); // Index korrekt
+                overlay.classList.add('show');
+            }, 1100);
+        }
+
+        function playGiftAnimation() {
+            const anim = document.getElementById("giftAnimation");
+            const giftBox = anim.querySelector(".gift-box");
+
+            anim.style.display = "flex";
+
+            giftBox.classList.remove("animate");
+            void giftBox.offsetWidth;
+            giftBox.classList.add("animate");
+
+            setTimeout(() => {
+                anim.style.display = "none";
+            }, 1200);
+        }
+
+        closeBtn.onclick = () => overlay.classList.remove('show');
+        overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.remove('show'); };
+
+        // --- Zeit von API abrufen ---
+        fetch('https://worldtimeapi.org/api/timezone/Europe/Berlin')
+            .then(res => res.json())
+            .then(data => {
+                const now = new Date(data.datetime);
+                const currentDay = now.getDate();
+                const currentMonth = now.getMonth();
+                createCalendarButtons(currentDay, currentMonth);
+            })
+            .catch(err => {
+                console.error('Fehler beim Abrufen der Zeit:', err);
+                // Fallback auf lokale Zeit
+                const today = new Date();
+                createCalendarButtons(today.getDate(), today.getMonth());
+            });
+    </script>
+
+
+</body>
+
+</html>

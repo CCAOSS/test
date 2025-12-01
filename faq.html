@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feuerwehr Schrietz - FAQ & Anleitung</title>
+	<script src="analytics-loader.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background-color: #111;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('img/background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav-link:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen hero-bg">
+
+    <!-- NAVIGATION -->
+    <nav class="bg-black/90 backdrop-blur-sm fixed w-full z-50 border-b border-red-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="index" class="flex items-center">
+                    <img src="Schrietz.png" alt="FW SCHRIETZ Logo" class="h-8 w-8 mr-2">
+                    <span class="font-bold text-xl tracking-wider">FW SCHRIETZ</span>
+				</a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index" class="px-3 py-2 hover:text-red-400 transition">Startseite</a>
+                        <a href="news" class="px-3 py-2 hover:text-red-400 transition">Aktuelles</a>
+                        <a href="links" class="px-3 py-2 hover:text-red-400 transition">Links</a>
+                        <a href="faq" class="px-3 py-2 text-red-500 font-bold transition">FAQ</a>
+                        <a href="advent" class="px-3 py-2 text-green-500 font-bold">Advents Kalender</a>
+                        <a href="credits" class="px-3 py-2 hover:text-red-400 transition">Credits</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="pt-32 pb-16 text-center">
+        <h1 class="text-4xl font-extrabold tracking-wider mb-4">HILFREICHE INFOS • FAQ • ANLEITUNG</h1>
+        <p class="text-gray-300 max-w-2xl mx-auto text-lg">Hier findest du Antworten auf häufige Fragen rund um Roblox,
+            das Feuerwehr-Spiel und unseren Discord‑Server.</p>
+    </header>
+
+    <!-- FAQ SECTION -->
+    <section class="max-w-5xl mx-auto px-4 pb-24">
+
+        <!-- Roblox FAQ -->
+        <h2 class="text-3xl font-bold mb-6 flex items-center"><i
+                class="fa-solid fa-gamepad text-blue-400 text-3xl mr-3"></i>Roblox – Häufige Fragen</h2>
+        <div class="space-y-4 mb-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid fa-database text-red-400 mr-2"></i>Behalte ich meine Level & Ränke in der neuen Version?
+                    </h3>
+                    <p class="text-gray-300 mt-2">Die Level bleiben leider nicht erhalten. Es war ursprünglich anders geplant aber aufgrund einer neuen Database ist dies nichtmehr möglich.</p>
+                </div>
+
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-regular fa-money-bill-1 text-red-400 mr-2"></i>Werden die alten Gamepässe wieder verfügbar sein?
+                    </h3>
+                    <p class="text-gray-300 mt-2">Gamepässe werden nach und nach wieder eingebunden. Allerdings **erstmal** nicht als Polizei, KiT-Team etc. Es wird alternative Belohnungen geben, die den jetzigen Gamepässen gleichgestellt sind!</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid  fa-image-portrait text-red-400 mr-2"></i>Wie alt muss mein Roblox Account sein?
+                    </h3>
+                    <p class="text-gray-300 mt-2">Dein Roblox Account muss mindestens 30 Tage alt sein.</p>
+                </div>
+
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid fa-circle-exclamation text-red-400 mr-2"></i>Was bedeutet: You are in a blacklisted group Bodensee (Fehlercode:267)
+                    </h3>
+                    <p class="text-gray-300 mt-2">Das bedeutet das du in der Roblox-Gruppe namens „Bodensee“ mitglied bist. Sobald diese verlassen wurde, kannst du weiter spielen.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Discord FAQ -->
+        <h2 class="text-3xl font-bold mb-6 flex items-center"><i
+                class="fa-brands fa-discord text-indigo-400 text-3xl mr-3"></i>Discord – Häufige Fragen</h2>
+
+        <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid fa-circle-question text-red-400 mr-2"></i>TITEL
+                    </h3>
+                    <p class="text-gray-300 mt-2">Hier steht die Antwort bzw. Beschreibung der Frage.</p>
+                </div>
+
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid fa-circle-question text-red-400 mr-2"></i>TITEL
+                    </h3>
+                    <p class="text-gray-300 mt-2">Hier steht die Antwort bzw. Beschreibung der Frage.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid fa-circle-question text-red-400 mr-2"></i>TITEL
+                    </h3>
+                    <p class="text-gray-300 mt-2">Hier steht die Antwort bzw. Beschreibung der Frage.</p>
+                </div>
+
+                <div class="bg-black/60 border border-gray-700 rounded-xl p-5 hover:border-red-500 transition">
+                    <h3 class="text-xl font-semibold"><i class="fa-solid fa-circle-question text-red-400 mr-2"></i>TITEL
+                    </h3>
+                    <p class="text-gray-300 mt-2">Hier steht die Antwort bzw. Beschreibung der Frage.</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</body>
+
+</html>

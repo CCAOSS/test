@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Feuerwehr Schrietz - Credits</title>
+	<script src="analytics-loader.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            background-color: #111;
+        }
+
+        /* HIER HINTERGRUND FÜR CREDITS ÄNDERN */
+        .credits-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('img/background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen credits-bg">
+
+    <nav class="bg-black/90 backdrop-blur-sm fixed w-full z-50 border-b border-red-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="index" class="flex items-center">
+                    <img src="Schrietz.png" alt="FW SCHRIETZ Logo" class="h-8 w-8 mr-2">
+                    <span class="font-bold text-xl tracking-wider">FW SCHRIETZ</span>
+				</a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index" class="px-3 py-2 hover:text-red-400 transition">Startseite</a>
+                        <a href="news" class="px-3 py-2 hover:text-red-400 transition">Aktuelles</a>
+                        <a href="links" class="px-3 py-2 hover:text-red-400 transition">Links</a>
+                        <a href="faq" class="px-3 py-2 hover:text-red-400 transition">FAQ</a>
+                        <a href="advent" class="px-3 py-2 text-green-500 font-bold">Advents Kalender</a>
+                        <a href="credits" class="px-3 py-2 text-red-500 font-bold transition">Credits</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 pb-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-5">
+                <i class="fa-solid fa-helmet-safety text-6xl text-red-600 mb-6"></i>
+                <h1 class="text-4xl font-bold mb-4">Das Team</h1>
+                <p class="text-gray-400">Danke an alle Mitwirkenden.</p>
+            </div>
+
+            <div class="bg-zinc-900/80 backdrop-blur rounded-2xl p-8 border border-zinc-700">
+
+                <div class="mb-5 text-center">
+                    <h3 class="text-2xl font-bold border-b border-zinc-700 pb-4 mb-8">Projektleitung</h3>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <div
+                            class="bg-black/60 p-6 rounded-xl border border-red-900 w-full md:w-80 hover:border-red-600 transition">
+                            <div
+                                class="w-20 h-20 bg-zinc-800 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fa-solid fa-crown text-yellow-500 text-3xl"></i>
+                            </div>
+                            <h4 class="font-bold text-xl">ZeRelCaoss</h4>
+                            <p class="text-red-500 text-sm">Owner</p>
+                        </div>
+                        <div
+                            class="bg-black/60 p-6 rounded-xl border border-blue-900 w-full md:w-80 hover:border-red-600 transition">
+                            <div
+                                class="w-20 h-20 bg-zinc-800 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fa-solid fa-star text-white-400 text-3xl"></i>
+                            </div>
+                            <h4 class="font-bold text-xl">Type1Diabetes</h4>
+                            <p class="text-blue-500 text-sm">Co-Owner & IT Technician</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-black/40 p-5 rounded border-l-4 border-blue-500">
+                        <h4 class="font-bold mb-2 text-blue-400"><i class="fa-solid fa-code mr-2"></i>Scripting</h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• ZeRelCaoss</li>
+                            <li>• Type1Diabetes</li>
+                        </ul>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded border-l-4 border-orange-500">
+                        <h4 class="font-bold mb-2 text-orange-400"><i class="fa-solid fa-city mr-2"></i>Map Builder</h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• ZeRelCaoss</li>
+                            <li>• Type1Diabetes</li>
+                            <li>• Nooqi, Mxte, Robloxian, Liam, Wuffy</li>
+                        </ul>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded border-l-4 border-purple-500">
+                        <h4 class="font-bold mb-2 text-purple-400"><i class="fa-solid fa-palette mr-2"></i>Design</h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• ZeRelCaoss</li>
+                        </ul>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded border-l-4 border-red-500">
+                        <h4 class="font-bold mb-2 text-red-400"><i class="fa-solid fa-truck-medical mr-2"></i>Liveries
+                        </h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• ZeRelCaoss, Nooqi, Type1Diabetes</li>
+                        </ul>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded border-l-4 border-green-500">
+                        <h4 class="font-bold mb-2 text-green-400"><i
+                                class="fa-solid fa-shield-halved mr-2"></i>Moderation</h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Nooqi, Scharfenberg, TuG, Gustav, Zerelalex</li>
+                            <li>• Registereddev, Funtimefreddy, Tecnic_Player</li>
+                            <li>• Rettungssanitäter</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="mt-12 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Feuerwehr Schrietz Roleplay.</p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

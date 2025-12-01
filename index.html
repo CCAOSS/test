@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feuerwehr Schrietz - Startseite</title>
+	<script src="analytics-loader.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background-color: #111;
+        }
+
+        /* HIER HINTERGRUND FÜR STARTSEITE ÄNDERN */
+        .hero-bg {
+            /* Ersetze 'home-bg.jpg' mit deinem Bildlink */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img/background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav-link:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen hero-bg">
+
+    <nav class="bg-black/90 backdrop-blur-sm fixed w-full z-50 border-b border-red-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <a href="index" class="flex items-center">
+                    <img src="Schrietz.png" alt="FW SCHRIETZ Logo" class="h-8 w-8 mr-2">
+                    <span class="font-bold text-xl tracking-wider">FW SCHRIETZ</span>
+				</a>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index" class="px-3 py-2 text-red-500 font-bold transition">Startseite</a>
+                        <a href="news" class="px-3 py-2 hover:text-red-400 transition">Aktuelles</a>
+                        <a href="links" class="px-3 py-2 hover:text-red-400 transition">Links</a>
+                        <a href="faq" class="px-3 py-2 hover:text-red-400 transition">FAQ</a>
+                        <a href="advent" class="px-3 py-2 text-green-500 font-bold">Advents Kalender</a>
+                        <a href="credits" class="px-3 py-2 hover:text-red-400 transition">Credits</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center text-center px-4 pt-16">
+        <div class="max-w-4xl animate-[fadeIn_0.8s_ease-out]">
+            <div class="mb-6 inline-block p-6 rounded-full bg-red-600/20 border border-red-500 animate-pulse">
+                <span class="text-red-400 font-bold uppercase tracking-widest text-xl">Offizielle Website</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 drop-shadow-lg">FEUERWEHR <span
+                    class="text-red-600">SCHRIETZ</span></h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light max-w-2xl mx-auto">
+                Alarme. Einsätze. Adrenalin. Willkommen in Schrietz!<br>
+                Tritt unserem Spiel bei und erlebe den Einsatzalltag auf zwei ländlichen Freiwilligen Feuerwachen
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="links"
+                    class="px-8 py-4 bg-red-600 hover:bg-red-700 rounded-lg font-bold text-lg transition shadow-lg shadow-red-900/50">
+                    <i class="fa-brands fa-discord mr-2"></i> Jetzt Beitreten
+                </a>
+                <a href="news"
+                    class="px-8 py-4 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 rounded-lg font-bold text-lg transition">
+                    <i class="fa-solid fa-newspaper mr-2"></i> Neuigkeiten
+                </a>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
